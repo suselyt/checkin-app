@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Registro de Asistencia — Login page styles
+   ========================================================================== */
+
+:root {
+    color-scheme: light;
+}
+
+body {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Soft gradient backdrop for the whole page */
+.page-bg {
+    background:
+        radial-gradient(58rem 58rem at 108% -12%, rgba(16, 185, 129, 0.16), transparent 62%),
+        radial-gradient(46rem 46rem at -12% 112%, rgba(14, 165, 233, 0.13), transparent 58%),
+        #f8fafc;
+}
+
+/* Subtle grid texture on the dark brand panel */
+.brand-grid {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 20%, transparent 78%);
+    mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 20%, transparent 78%);
+}
+
+/* Entrance animation (disabled when the user prefers reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+    .fade-up {
+        animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes fade-up {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
