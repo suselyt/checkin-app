@@ -1,0 +1,17 @@
+# Local configuration with credentials
+/config/config.php
+
+# Uploaded photos and logs
+/storage/photos/*
+!/storage/photos/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+
+# Environment files (if used later)
+.env
+.env.*
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db

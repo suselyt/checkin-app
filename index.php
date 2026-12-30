@@ -17,7 +17,7 @@
 
     <link rel="stylesheet" href="assets/css/login.css">
 </head>
-<body class="min-h-full page-bg text-slate-900 antialiased selection:bg-emerald-200/70">
+<body class="min-h-full page-bg text-slate-900 antialiased selection:bg-emerald-200/70" data-timezone="America/Matamoros">
 
     <div class="relative flex min-h-screen flex-col items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
 
@@ -41,7 +41,7 @@
                         </div>
                         <div>
                             <p class="text-[1.05rem] font-semibold tracking-tight">Registro de Asistencia</p>
-                            <p class="text-[0.68rem] font-medium uppercase tracking-[0.18em] text-slate-400">Control de personal</p>
+                            <p class="text-[0.68rem] font-medium uppercase tracking-[0.18em] text-slate-400">Monadez</p>
                         </div>
                     </div>
 
@@ -71,7 +71,7 @@
                         </div>
                         <div>
                             <p class="text-sm font-semibold tracking-tight text-slate-900">Registro de Asistencia</p>
-                            <p class="text-[0.62rem] font-medium uppercase tracking-[0.16em] text-slate-500">Control de personal</p>
+                            <p class="text-[0.62rem] font-medium uppercase tracking-[0.16em] text-slate-500">Monadez</p>
                         </div>
                     </div>
 
@@ -248,23 +248,26 @@
             /* ---------- Live clock ---------- */
             const clock = document.getElementById('clock');
             const today = document.getElementById('today');
+            const siteTimezone = document.body.dataset.timezone || 'America/Matamoros';
 
             function tick() {
                 const now = new Date();
 
-                clock.textContent = now.toLocaleTimeString('es-MX', {
+                clock.textContent = new Intl.DateTimeFormat('es-MX', {
+                    timeZone: siteTimezone,
                     hour: '2-digit',
                     minute: '2-digit',
                     second: '2-digit',
                     hour12: false
-                });
+                }).format(now);
 
-                today.textContent = now.toLocaleDateString('es-MX', {
+                today.textContent = new Intl.DateTimeFormat('es-MX', {
+                    timeZone: siteTimezone,
                     weekday: 'long',
                     day: 'numeric',
                     month: 'long',
                     year: 'numeric'
-                });
+                }).format(now);
             }
 
             tick();
